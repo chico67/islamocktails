@@ -12,6 +12,18 @@
 </head>
 <body>
 
+<!-- ============ SPLASH INTRO ============ -->
+<div class="splash" id="splashScreen">
+  <div class="splash-shore" aria-hidden="true"></div>
+  <canvas class="splash-waves" id="splashWaves" aria-hidden="true"></canvas>
+
+  <div class="splash-content">
+    <img class="splash-logo" src="assets/logo.png" alt="Isla Mocktails">
+    <p class="splash-tagline">Taste the islands</p>
+  </div>
+  <button class="splash-skip" id="splashSkip">Skip ✕</button>
+</div>
+
 <!-- ============ SVG SPRITE ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
@@ -30,15 +42,28 @@
   <symbol id="icon-fb" viewBox="0 0 24 24">
     <path d="M14 9h3V5.5h-3c-2.2 0-4 1.8-4 4V12H7.5v3.5H10V21h3.5v-5.5h3L17 12h-3.5v-2.5c0-.6.4-1 1-1z" fill="currentColor"/>
   </symbol>
-  <symbol id="icon-tiktok" viewBox="0 0 24 24">
-    <path d="M14 3c.5 2.2 2 3.7 4.2 4v2.4c-1.6 0-3-.5-4.2-1.4v6.6a5.4 5.4 0 1 1-5.4-5.4c.3 0 .6 0 .9.1v2.5a2.9 2.9 0 1 0 2 2.8V3h2.5z" fill="currentColor"/>
-  </symbol>
   <symbol id="icon-close" viewBox="0 0 24 24">
     <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
   </symbol>
   <symbol id="icon-cart" viewBox="0 0 24 24">
     <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
     <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="palm-icon-full" viewBox="0 0 200 320">
+    <path d="M104 320 L96 170" stroke="#5B3A22" stroke-width="14" stroke-linecap="round"/>
+    <path d="M100 175c-4-16-2-32 6-46" stroke="#6B4526" stroke-width="10" fill="none" stroke-linecap="round" opacity=".5"/>
+    <g fill="#1E8E5A">
+      <path d="M100 168c-14-38-56-56-98-50 16 34 58 54 98 50z"/>
+      <path d="M100 168c16-40 60-60 100-52-14 36-60 58-100 52z"/>
+      <path d="M100 168c-6-42-38-72-82-78 10 40 40 72 82 78z"/>
+      <path d="M100 168c8-42 42-70 86-74-12 40-44 70-86 74z"/>
+      <path d="M100 168c-24-32-24-68-8-98 20 26 26 64 8 98z"/>
+    </g>
+    <g fill="#166B44" opacity=".55">
+      <path d="M100 168c-14-38-56-56-98-50 16 34 58 54 98 50z" transform="scale(.85) translate(16,28)"/>
+      <path d="M100 168c16-40 60-60 100-52-14 36-60 58-100 52z" transform="scale(.85) translate(14,28)"/>
+    </g>
+    <g fill="#7A4A2A"><ellipse cx="94" cy="176" rx="7" ry="5"/><ellipse cx="108" cy="180" rx="7" ry="5"/><ellipse cx="101" cy="188" rx="7" ry="5"/></g>
   </symbol>
 </defs>
 </svg>
@@ -49,9 +74,8 @@
     <button class="icon-btn hamburger" id="hamburgerBtn" aria-label="Menu">
       <svg viewBox="0 0 24 24"><use href="#icon-hamburger"/></svg>
     </button>
-    <a href="#" class="icon-btn social" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#icon-ig"/></svg></a>
-    <a href="#" class="icon-btn social" aria-label="Facebook"><svg viewBox="0 0 24 24"><use href="#icon-fb"/></svg></a>
-    <a href="#" class="icon-btn social" aria-label="TikTok"><svg viewBox="0 0 24 24"><use href="#icon-tiktok"/></svg></a>
+    <a href="https://www.instagram.com/isla.mocktails/" class="icon-btn social" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#icon-ig"/></svg></a>
+    <a href="https://www.facebook.com/profile.php?id=61594846702720" class="icon-btn social" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><use href="#icon-fb"/></svg></a>
   </div>
 
   <div class="nav-line" aria-hidden="true"></div>
@@ -78,9 +102,8 @@
   <a href="#top" data-scroll-menu>Menu</a>
   <button type="button" id="drawerOrderBtn">Order now</button>
   <div class="nav-drawer-socials">
-    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#icon-ig"/></svg></a>
-    <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><use href="#icon-fb"/></svg></a>
-    <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><use href="#icon-tiktok"/></svg></a>
+    <a href="https://www.instagram.com/isla.mocktails/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#icon-ig"/></svg></a>
+    <a href="https://www.facebook.com/profile.php?id=61594846702720" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><use href="#icon-fb"/></svg></a>
   </div>
 </div>
 
@@ -89,15 +112,9 @@
 
 <!-- ============ HERO / SHOWCASE ============ -->
 <section class="hero-showcase" id="top">
-  <div class="hs-bg" id="hsBg"></div>
+  <canvas class="hero-waves" id="heroWaves" aria-hidden="true"></canvas>
+  <div class="hs-tint" id="hsBg" aria-hidden="true"></div>
   <div class="hs-vignette" aria-hidden="true"></div>
-
-  <!-- generated tropical accents, still visible under the flat color wash -->
-  <svg class="hs-wave" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 140 C 100 110, 200 170, 300 140 C 400 110, 500 170, 600 140 C 700 110, 800 170, 900 140 L900 200 L0 200 Z" fill="rgba(255,255,255,.10)"/>
-  </svg>
-  <div class="hs-palm hs-palm-left" aria-hidden="true">🌴</div>
-  <div class="hs-palm hs-palm-right" aria-hidden="true">🌴</div>
 
   <div class="hs-content">
     <h1 class="hs-headline" id="hsHeadline">
@@ -108,8 +125,7 @@
 
     <div class="hs-product" id="hsProduct">
       <div class="glow" id="hsGlow"></div>
-      <canvas id="heroCanvas" aria-label="Rotating 3D mocktail glass"></canvas>
-      <img id="hsImgFallback" class="hs-fallback-img" src="assets/isla-sol-cutout.webp" alt="Isla Sol mocktail">
+      <img id="hsImg" class="hs-img" src="assets/hero-isla-sol.webp" alt="Isla Sol mocktail">
       <div class="puddle"></div>
     </div>
 
@@ -125,8 +141,13 @@
     <div class="hs-orderbar">
       <div class="hs-switcher" id="hsSwitcher"></div>
       <div class="hs-orderbar-main">
-        <div class="hs-price" id="hsPrice">₱65<small>per cup</small></div>
-        <button type="button" class="pill-btn pill-solid pill-lg" id="hsAddBtn">
+        <div class="hs-price" id="hsPrice">₱120<small>per cup</small></div>
+        <div class="qty" data-qty-wrap>
+            <button type="button" class="qty-btn" data-qty-act="-1" aria-label="Decrease quantity">−</button>
+            <span class="qty-val" data-qty-val>0</span>
+            <button type="button" class="qty-btn" data-qty-act="1" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="pill-btn pill-solid pill-lg" id="hsAddBtn">
           <span>Add to order</span>
           <span class="plus">+</span>
         </button>
@@ -138,6 +159,42 @@
     <div class="hs-marquee-track">
       <span>FRESH&nbsp;&nbsp;•&nbsp;&nbsp;FRUITY&nbsp;&nbsp;•&nbsp;&nbsp;FIZZY&nbsp;&nbsp;•&nbsp;&nbsp;NO ALCOHOL&nbsp;&nbsp;•&nbsp;&nbsp;MADE TO ORDER&nbsp;&nbsp;•&nbsp;&nbsp;</span>
       <span>FRESH&nbsp;&nbsp;•&nbsp;&nbsp;FRUITY&nbsp;&nbsp;•&nbsp;&nbsp;FIZZY&nbsp;&nbsp;•&nbsp;&nbsp;NO ALCOHOL&nbsp;&nbsp;•&nbsp;&nbsp;MADE TO ORDER&nbsp;&nbsp;•&nbsp;&nbsp;</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INGREDIENTS / DESCRIPTIONS ============ -->
+<section class="ingredients-section reveal" id="ingredients">
+  <div class="ing-bg" aria-hidden="true"></div>
+  <div class="wrap ing-wrap">
+    <div class="ing-header">
+      <span class="eyebrow">What's inside</span>
+      <h2>Every sip, explained</h2>
+      <p>Tap a mocktail to see exactly what goes in the cup.</p>
+    </div>
+
+    <div class="ing-tabs" id="ingTabs"></div>
+
+    <div class="ing-panel">
+      <div class="ing-panel-visual">
+        <img id="ingImg" src="assets/isla-sol-cutout.webp" alt="Isla Sol mocktail">
+      </div>
+      <div class="ing-panel-text">
+        <h3 id="ingName">Isla Sol</h3>
+        <p id="ingDesc">Loading…</p>
+        <div class="ing-list" id="ingList"></div>
+        <div class="ing-footer">
+          <div class="ing-price" id="ingPrice">₱120<small>per cup</small></div>
+          <div class="qty" data-qty-wrap>
+            <button type="button" class="qty-btn" data-qty-act="-1" aria-label="Decrease quantity">−</button>
+            <span class="qty-val" data-qty-val>0</span>
+            <button type="button" class="qty-btn" data-qty-act="1" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="pill-btn pill-solid pill-lg" id="ingAddBtn">
+            <span>Add to order</span><span class="plus">+</span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -156,7 +213,7 @@
       </div>
     </div>
     <div class="about-art">
-      <img class="core" src="assets/isla-sol-cutout.webp" alt="Isla Sol mocktail">
+      <img class="core" src="assets/logo.png" alt="Isla Sol mocktail">
     </div>
   </div>
 </section>
@@ -200,6 +257,12 @@
           <span class="hint">We'll text you to confirm your order.</span>
           <span class="error">Enter a valid PH mobile number, e.g. 0917 123 4567.</span>
         </div>
+        <div class="field" id="socialField">
+          <label for="custSocial">Instagram or Facebook link</label>
+          <input type="text" id="custSocial" name="social" placeholder="https://www.instagram.com/yourname" autocomplete="off" inputmode="url" autocapitalize="off" spellcheck="false" required>
+          <span class="hint">So we can find and message you.</span>
+          <span class="error">Enter a valid Instagram or Facebook link, e.g. instagram.com/yourname.</span>
+        </div>
         <button type="submit" class="submit-btn" id="submitBtn">Send order</button>
         <div class="form-status" id="formStatus"></div>
       </form>
@@ -210,9 +273,9 @@
     </div>
 
     <div class="success-state" id="successState">
-      <div class="emoji">🌺</div>
+
       <h3>Order sent!</h3>
-      <p id="successDetail">Thanks — we'll text you shortly to confirm pickup.</p>
+      <p id="successDetail">Thanks — we'll text you shortly to confirm pickup or delivery.</p>
       <button class="pill-btn pill-solid" id="successCloseBtn" style="width:100%; justify-content:center;">Done</button>
     </div>
   </div>
@@ -233,7 +296,7 @@
         <strong>MENU</strong>
         <a href="#top">Isla Sol</a>
         <a href="#top">Veranda Splitz</a>
-        <a href="#top">El Nido Nectar</a>
+        <a href="#top">Cala Verde</a>
         <a href="#top">Santorini Sunset</a>
       </div>
       <div>
@@ -243,7 +306,7 @@
       </div>
     </div>
   </div>
-  <div class="footer-bottom">© 2026 Isla Mocktails. Made with 🌴 in the Philippines..</div>
+  <div class="footer-bottom">© 2026 Isla Mocktails. Made with 🌴 in the Philippines.</div>
 </footer>
 
 <!-- ============ AUDIO ============ -->
@@ -256,7 +319,6 @@
   <div class="bars"><i></i><i></i><i></i></div>
 </button>
 
-<script src="assets/three.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

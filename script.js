@@ -1,57 +1,57 @@
 /* ============================================================
    PRODUCT DATA
    ------------------------------------------------------------
-   colors3d drives the real-time WebGL cup (liquid gradient,
-   garnish, straw). Edit prices/copy any time.
+   Edit prices/copy any time. heroImg = big image on the home screen,
+   img = small image used in the ingredients panel / cart.
    ============================================================ */
 const PRODUCTS = [
   {
     id: "isla-sol",
     lines: ["Isla", "Sol"],
-    headline: ["SUNNY MANGO TASTE", "WITH A ZESTY CITRUS TWIST", "IN EVERY CUP"],
-    desc: "Fresh mango, zesty lemon, Yakult, and Sprite.",
+    headline: ["SUNNY MANGO TASTE", "WITH A ZESTY LEMON TWIST", "IN EVERY CUP"],
+    desc: "A sunny blend of fresh mango and zesty lemon, bringing sunshine to every sip",
     calloutLeft: "FRESH MANGO<br>WITH ZESTY LEMON",
-    ingredients: ["Mango", "Lemon", "Yakult", "Sprite"],
-    img: "assets/isla-sol-cutout.webp",
-    price: 65,
-    bg1: "#FBD087", bg2: "#F3963A", glow: "#FFE1A3",
-    colors3d: { liquidBottom: 0xF6B93B, liquidTop: 0xFBD98A, garnish: 0xEFD22E, straw: 0xFFFFFF }
+    ingredients: ["Mango", "Lemon"],
+    img: "assets/hero-isla-sol.webp",
+    heroImg: "assets/hero-isla-sol.webp",
+    price: 70,
+    bg1: "#FBD087", bg2: "#F3963A", glow: "#FFE1A3"
   },
   {
     id: "veranda-splitz",
     lines: ["Veranda", "Splitz"],
-    headline: ["BREEZY MELON TASTE", "WITH A SPARKLING CITRUS TWIST", "IN EVERY CUP"],
-    desc: "Juicy melon, sweet dalandan, and Sprite.",
+    headline: ["BREEZY MELON TASTE", "WITH A SWEET DALANDAN TWIST", "IN EVERY CUP"],
+    desc: "A fruity mix of juicy melon and sweet dalandan with a bright citrusy finish.",
     calloutLeft: "JUICY MELON<br>WITH SWEET DALANDAN",
-    ingredients: ["Melon", "Dalandan", "Sprite"],
-    img: "assets/veranda-splitz-cutout.webp",
-    price: 45,
-    bg1: "#D9E9A0", bg2: "#7CB349", glow: "#E7F3B8",
-    colors3d: { liquidBottom: 0xBFD65E, liquidTop: 0xE1EC9E, garnish: 0xF08A3C, straw: 0xFFFFFF }
+    ingredients: ["Melon", "Dalandan"],
+    img: "assets/hero-veranda-splitz.webp",
+    heroImg: "assets/hero-veranda-splitz.webp",
+    price: 65,
+    bg1: "#D9E9A0", bg2: "#7CB349", glow: "#E7F3B8"
   },
   {
-    id: "el-nido-nectar",
-    lines: ["El Nido", "Nectar"],
-    headline: ["GOLDEN CALAMANSI TASTE", "WITH AN EARTHY HONEY TWIST", "IN EVERY CUP"],
-    desc: "Calamansi, turmeric, honey, and coconut water.",
-    calloutLeft: "CALAMANSI & HONEY<br>WITH TURMERIC",
-    ingredients: ["Calamansi", "Turmeric", "Honey", "Coconut Water"],
-    img: "assets/el-nido-nectar-cutout.webp",
-    price: 50,
-    bg1: "#F7C873", bg2: "#C97B2E", glow: "#FFE1A3",
-    colors3d: { liquidBottom: 0xDE9A2E, liquidTop: 0xF0C066, garnish: 0xB7CE3E, straw: 0xEFDFC0 }
+    id: "cala-verde",
+    lines: ["Cala", "Verde"],
+    headline: ["COOL CUCUMBER TASTE", "WITH A TANGY CALAMANSI TWIST", "IN EVERY CUP"],
+    desc: "A crisp combination of cool cucumber and tangy calamansi for a perfect refreshing sip.",
+    calloutLeft: "COOL CUCUMBER<br>WITH TANGY CALAMANSI",
+    ingredients: ["Cucumber", "Calamansi"],
+    img: "assets/hero-cala-verde.webp",
+    heroImg: "assets/hero-cala-verde.webp",
+    price: 55,
+    bg1: "#D9E9A0", bg2: "#8DBF5A", glow: "#E7F3B8"
   },
   {
     id: "santorini-sunset",
     lines: ["Santorini", "Sunset"],
-    headline: ["SUNSET WATERMELON TASTE", "WITH A COCONUT LIME TWIST", "IN EVERY CUP"],
-    desc: "Watermelon, orange, Sprite, and coconut water.",
-    calloutLeft: "WATERMELON & ORANGE<br>WITH COCONUT WATER",
-    ingredients: ["Watermelon", "Orange", "Sprite", "Coconut Water"],
-    img: "assets/santorini-sunset-cutout.webp",
-    price: 45,
-    bg1: "#FFA98F", bg2: "#D8446E", glow: "#FFC9B0",
-    colors3d: { liquidBottom: 0xE14C4C, liquidTop: 0xFFB37A, garnish: 0xF5822E, straw: 0xFFFFFF }
+    headline: ["SUNSET WATERMELON TASTE", "WITH A FRESH ORANGE TWIST", "IN EVERY CUP"],
+    desc: "A vibrant combination of fresh watermelon and orange inspired by tropical sunsets.",
+    calloutLeft: "FRESH WATERMELON<br>WITH ORANGE",
+    ingredients: ["Watermelon", "Orange"],
+    img: "assets/hero-santorini-sunset.webp",
+    heroImg: "assets/hero-santorini-sunset.webp",
+    price: 60,
+    bg1: "#FFA98F", bg2: "#D8446E", glow: "#FFC9B0"
   }
 ];
 
@@ -75,276 +75,8 @@ const CONFIG = {
    ============================================================ */
 const cart = {};
 let activeIndex = 0;
-let webglOK = false;
-
 /* ============================================================
-   ============  REAL-TIME 3D MOCKTAIL SCENE  =================
-   ============================================================ */
-const three = {
-  renderer: null, scene: null, camera: null,
-  tiltGroup: null, spinGroup: null,
-  liquidBottomMat: null, liquidTopMat: null, garnishMat: null, strawMat: null,
-  iceMeshes: [], iceBaseY: [],
-  idleAngle: 0,
-  targetTiltX: 0, targetTiltZ: 0, curTiltX: 0, curTiltZ: 0,
-  scrollSpin: 0, lastScrollY: 0,
-  popScale: 1, popTarget: 1,
-  tween: null // {fromB,toB,fromT,toT,fromG,toG,fromS,toS,start}
-};
-
-function hasWebGL(){
-  try{
-    const c = document.createElement("canvas");
-    return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl")));
-  } catch(e){ return false; }
-}
-
-function buildCup(){
-  const g = three.spinGroup;
-
-  // --- cup wall (open-ended tapered cylinder) ---
-  const cupGeo = new THREE.CylinderGeometry(0.60, 0.48, 1.65, 40, 1, true);
-  const cupMat = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, transparent: true, opacity: 0.22,
-    roughness: 0.12, metalness: 0, side: THREE.DoubleSide,
-    clearcoat: 0.4, transmission: 0.5, thickness: 0.3
-  });
-  const cupMesh = new THREE.Mesh(cupGeo, cupMat);
-  cupMesh.castShadow = true;
-  g.add(cupMesh);
-
-  // base
-  const baseGeo = new THREE.CircleGeometry(0.48, 40);
-  const baseMesh = new THREE.Mesh(baseGeo, cupMat);
-  baseMesh.rotation.x = -Math.PI / 2;
-  baseMesh.position.y = -0.825;
-  g.add(baseMesh);
-
-  // rim highlight
-  const rimGeo = new THREE.TorusGeometry(0.605, 0.016, 10, 40);
-  const rimMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, roughness: 0.1 });
-  const rimMesh = new THREE.Mesh(rimGeo, rimMat);
-  rimMesh.rotation.x = Math.PI / 2;
-  rimMesh.position.y = 0.825;
-  g.add(rimMesh);
-
-  // --- liquid (two-tone: bottom + top slice, lets Santorini Sunset gradient) ---
-  three.liquidBottomMat = new THREE.MeshPhysicalMaterial({ color: 0xF6B93B, transparent: true, opacity: 0.9, roughness: 0.25, metalness: 0.05 });
-  three.liquidTopMat = new THREE.MeshPhysicalMaterial({ color: 0xFBD98A, transparent: true, opacity: 0.9, roughness: 0.2, metalness: 0.05 });
-
-  const liqBottomGeo = new THREE.CylinderGeometry(0.505, 0.46, 0.9, 40);
-  const liqBottomMesh = new THREE.Mesh(liqBottomGeo, three.liquidBottomMat);
-  liqBottomMesh.position.y = -0.35;
-  liqBottomMesh.castShadow = true;
-  g.add(liqBottomMesh);
-
-  const liqTopGeo = new THREE.CylinderGeometry(0.525, 0.505, 0.32, 40);
-  const liqTopMesh = new THREE.Mesh(liqTopGeo, three.liquidTopMat);
-  liqTopMesh.position.y = 0.26;
-  liqTopMesh.castShadow = true;
-  g.add(liqTopMesh);
-
-  // --- ice chunks ---
-  const iceMat = new THREE.MeshPhysicalMaterial({ color: 0xEAF6FF, transparent: true, opacity: 0.5, roughness: 0.05, metalness: 0, clearcoat: 0.6 });
-  const icePositions = [
-    [0.18, 0.32, 0.10], [-0.20, 0.40, -0.08], [0.02, 0.46, -0.22],
-    [-0.10, 0.28, 0.22], [0.24, 0.44, -0.05]
-  ];
-  icePositions.forEach((p, i) => {
-    const size = 0.13 + (i % 2) * 0.02;
-    const iceGeo = new THREE.DodecahedronGeometry(size, 0);
-    const ice = new THREE.Mesh(iceGeo, iceMat);
-    ice.position.set(p[0], p[1], p[2]);
-    ice.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
-    ice.castShadow = true;
-    g.add(ice);
-    three.iceMeshes.push(ice);
-    three.iceBaseY.push(p[1]);
-  });
-
-  // --- garnish wheel resting on the rim ---
-  three.garnishMat = new THREE.MeshPhysicalMaterial({ color: 0xEFD22E, roughness: 0.45, metalness: 0, side: THREE.DoubleSide });
-  const garnishGeo = new THREE.TorusGeometry(0.24, 0.045, 12, 28);
-  const garnishMesh = new THREE.Mesh(garnishGeo, three.garnishMat);
-  garnishMesh.scale.set(1, 1, 0.4);
-  garnishMesh.rotation.x = Math.PI / 2.4;
-  garnishMesh.position.set(0.30, 0.86, 0.10);
-  garnishMesh.castShadow = true;
-  g.add(garnishMesh);
-  const garnishCoreGeo = new THREE.CircleGeometry(0.2, 24);
-  const garnishCoreMesh = new THREE.Mesh(garnishCoreGeo, three.garnishMat);
-  garnishCoreMesh.rotation.x = Math.PI / 2.4;
-  garnishCoreMesh.position.set(0.30, 0.855, 0.10);
-  g.add(garnishCoreMesh);
-
-  // --- straw ---
-  three.strawMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.3, metalness: 0 });
-  const strawGeo = new THREE.CylinderGeometry(0.032, 0.032, 1.7, 12);
-  const strawMesh = new THREE.Mesh(strawGeo, three.strawMat);
-  strawMesh.position.set(-0.16, 0.55, -0.05);
-  strawMesh.rotation.z = THREE.MathUtils.degToRad(16);
-  strawMesh.castShadow = true;
-  g.add(strawMesh);
-}
-
-function resizeThreeCanvas(){
-  if (!three.renderer) return;
-  const canvas = document.getElementById("heroCanvas");
-  const container = canvas.parentElement;
-  const w = container.clientWidth, h = container.clientHeight;
-  if (!w || !h) return;
-  three.renderer.setSize(w, h, false);
-  three.camera.aspect = w / h;
-  three.camera.updateProjectionMatrix();
-}
-
-function initThree(){
-  if (!hasWebGL() || typeof THREE === "undefined") return false;
-  const canvas = document.getElementById("heroCanvas");
-  if (!canvas) return false;
-
-  try{
-    three.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    three.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    three.renderer.shadowMap.enabled = true;
-    three.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-    three.scene = new THREE.Scene();
-    three.camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-    three.camera.position.set(0, 0.2, 4.6);
-    three.camera.lookAt(0, 0, 0);
-
-    three.scene.add(new THREE.AmbientLight(0xfff3e0, 0.65));
-
-    const key = new THREE.DirectionalLight(0xffe9c4, 1.05);
-    key.position.set(2.2, 3.2, 2.6);
-    key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
-    key.shadow.camera.near = 1; key.shadow.camera.far = 10;
-    key.shadow.camera.left = -2; key.shadow.camera.right = 2;
-    key.shadow.camera.top = 2; key.shadow.camera.bottom = -2;
-    three.scene.add(key);
-
-    const rim = new THREE.DirectionalLight(0xff9d6e, 0.75);
-    rim.position.set(-2.4, 1.2, -2.0);
-    three.scene.add(rim);
-
-    const fill = new THREE.DirectionalLight(0xbfe9ff, 0.22);
-    fill.position.set(-1, -1, 2);
-    three.scene.add(fill);
-
-    const groundGeo = new THREE.PlaneGeometry(6, 6);
-    const groundMat = new THREE.ShadowMaterial({ opacity: 0.32 });
-    const ground = new THREE.Mesh(groundGeo, groundMat);
-    ground.rotation.x = -Math.PI / 2;
-    ground.position.y = -0.95;
-    ground.receiveShadow = true;
-    three.scene.add(ground);
-
-    three.tiltGroup = new THREE.Group();
-    three.tiltGroup.rotation.z = THREE.MathUtils.degToRad(-12);
-    three.scene.add(three.tiltGroup);
-    three.spinGroup = new THREE.Group();
-    three.tiltGroup.add(three.spinGroup);
-
-    buildCup();
-    resizeThreeCanvas();
-    window.addEventListener("resize", resizeThreeCanvas);
-    if (window.ResizeObserver) {
-      new ResizeObserver(resizeThreeCanvas).observe(canvas.parentElement);
-    }
-
-    requestAnimationFrame(animateThree);
-    return true;
-  } catch(e){
-    console.warn("3D scene failed to initialize, falling back to static image.", e);
-    return false;
-  }
-}
-
-function animateThree(now){
-  requestAnimationFrame(animateThree);
-  if (!three.renderer) return;
-
-  three.idleAngle += 0.0032;
-  three.curTiltX += (three.targetTiltX - three.curTiltX) * 0.07;
-  three.curTiltZ += (three.targetTiltZ - three.curTiltZ) * 0.07;
-  three.popScale += (three.popTarget - three.popScale) * 0.16;
-
-  three.spinGroup.rotation.y = three.idleAngle + three.scrollSpin;
-  three.spinGroup.rotation.x = three.curTiltX;
-  three.spinGroup.scale.set(three.popScale, three.popScale, three.popScale);
-  three.tiltGroup.rotation.z = THREE.MathUtils.degToRad(-12) + three.curTiltZ;
-
-  three.iceMeshes.forEach((m, i) => {
-    m.position.y = three.iceBaseY[i] + Math.sin(now * 0.0012 + i * 1.3) * 0.025;
-    m.rotation.y += 0.003;
-  });
-
-  if (three.tween){
-    const t = Math.min(1, (performance.now() - three.tween.start) / 700);
-    const ease = 1 - Math.pow(1 - t, 3);
-    three.liquidBottomMat.color.copy(three.tween.fromB).lerp(three.tween.toB, ease);
-    three.liquidTopMat.color.copy(three.tween.fromT).lerp(three.tween.toT, ease);
-    three.garnishMat.color.copy(three.tween.fromG).lerp(three.tween.toG, ease);
-    three.strawMat.color.copy(three.tween.fromS).lerp(three.tween.toS, ease);
-    if (t >= 1) three.tween = null;
-  }
-
-  three.renderer.render(three.scene, three.camera);
-}
-
-function apply3DProduct(p){
-  const c = p.colors3d;
-  three.tween = {
-    fromB: three.liquidBottomMat.color.clone(), toB: new THREE.Color(c.liquidBottom),
-    fromT: three.liquidTopMat.color.clone(), toT: new THREE.Color(c.liquidTop),
-    fromG: three.garnishMat.color.clone(), toG: new THREE.Color(c.garnish),
-    fromS: three.strawMat.color.clone(), toS: new THREE.Color(c.straw),
-    start: performance.now()
-  };
-  three.popTarget = 1.1;
-  setTimeout(() => { three.popTarget = 1; }, 200);
-}
-
-function initInteraction(){
-  const productEl = document.getElementById("hsProduct");
-  if (!productEl) return;
-
-  productEl.addEventListener("mousemove", (e) => {
-    const rect = productEl.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    three.targetTiltX = ny * 0.18;
-    three.targetTiltZ = nx * -0.14;
-  });
-  productEl.addEventListener("mouseleave", () => { three.targetTiltX = 0; three.targetTiltZ = 0; });
-  productEl.addEventListener("touchmove", (e) => {
-    const t = e.touches[0]; if (!t) return;
-    const rect = productEl.getBoundingClientRect();
-    const nx = ((t.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = ((t.clientY - rect.top) / rect.height) * 2 - 1;
-    three.targetTiltX = ny * 0.15; three.targetTiltZ = nx * -0.1;
-  }, { passive: true });
-
-  three.lastScrollY = window.scrollY;
-  window.addEventListener("scroll", () => {
-    const y = window.scrollY;
-    const delta = y - three.lastScrollY;
-    three.scrollSpin += delta * 0.006;
-    three.lastScrollY = y;
-
-    const heroEl = document.getElementById("top");
-    if (heroEl && three.tiltGroup){
-      const rect = heroEl.getBoundingClientRect();
-      const progress = Math.min(1, Math.max(0, -rect.top / rect.height));
-      three.tiltGroup.position.y = progress * 0.55;
-    }
-  }, { passive: true });
-}
-
-/* ============================================================
-   SHOWCASE (text / theme / cart) — shared by 3D and fallback paths
+   SHOWCASE (text / theme / cart)
    ============================================================ */
 const els = {
   bg: document.getElementById("hsBg"),
@@ -354,26 +86,110 @@ const els = {
   price: document.getElementById("hsPrice"),
   addBtn: document.getElementById("hsAddBtn"),
   switcher: document.getElementById("hsSwitcher"),
-  fallbackImg: document.getElementById("hsImgFallback")
+  heroImg: document.getElementById("hsImg"),
+  ingTabs: document.getElementById("ingTabs"),
+  ingImg: document.getElementById("ingImg"),
+  ingName: document.getElementById("ingName"),
+  ingDesc: document.getElementById("ingDesc"),
+  ingList: document.getElementById("ingList"),
+  ingPrice: document.getElementById("ingPrice"),
+  ingAddBtn: document.getElementById("ingAddBtn")
 };
 
+function renderIngTabs(){
+  els.ingTabs.innerHTML = PRODUCTS.map((p, i) => `
+    <button type="button" class="ing-tab ${i === activeIndex ? "is-active" : ""}" data-index="${i}">${p.lines.join(" ")}</button>
+  `).join("");
+  els.ingTabs.querySelectorAll(".ing-tab").forEach(btn => {
+    btn.addEventListener("click", () => setActive(parseInt(btn.dataset.index, 10)));
+  });
+}
+
+function updateIngredientsPanel(p){
+  els.ingImg.style.transition = "opacity .25s ease, transform .25s ease";
+  els.ingImg.style.opacity = "0";
+  els.ingImg.style.transform = "scale(.92)";
+  setTimeout(() => {
+    els.ingImg.src = p.img;
+    els.ingImg.alt = `${p.lines.join(" ")} mocktail`;
+    els.ingImg.style.opacity = "1";
+    els.ingImg.style.transform = "scale(1)";
+  }, 200);
+  els.ingName.textContent = p.lines.join(" ");
+  els.ingDesc.textContent = p.desc;
+  els.ingList.innerHTML = p.ingredients.map(i => `<span>${i}</span>`).join("");
+  els.ingPrice.innerHTML = `${PESO(p.price)}<small>per cup</small>`;
+  els.ingTabs.querySelectorAll(".ing-tab").forEach((btn, i) => btn.classList.toggle("is-active", i === activeIndex));
+  updateIngAddButton();
+}
+
+function updateIngAddButton(){
+  const p = PRODUCTS[activeIndex];
+  const inCart = !!cart[p.id];
+  els.ingAddBtn.classList.toggle("is-added", inCart);
+  els.ingAddBtn.querySelector("span").textContent = inCart ? "Added to order" : "Add to order";
+}
+els.ingAddBtn.addEventListener("click", () => {
+  const p = PRODUCTS[activeIndex];
+  if (cart[p.id]) delete cart[p.id];
+  else cart[p.id] = 1;
+  updateAddButton();
+  updateIngAddButton();
+  syncCartUI();
+});
+
 function renderSwitcher(){
-  els.switcher.innerHTML = PRODUCTS.map((p, i) => `
-    <button type="button" class="flavor-thumb ${i === activeIndex ? "is-active" : ""}" data-index="${i}" aria-label="${p.lines.join(' ')}">
-      <img src="${p.img}" alt="${p.lines.join(' ')}">
+  els.switcher.innerHTML = `<div class="switcher-indicator" id="switcherIndicator"></div>` + PRODUCTS.map((p, i) => `
+    <button type="button" class="flavor-thumb ${i === activeIndex ? "is-active" : ""}" data-index="${i}">
+      ${p.lines.join(" ")}
     </button>
   `).join("");
   els.switcher.querySelectorAll(".flavor-thumb").forEach(btn => {
     btn.addEventListener("click", () => setActive(parseInt(btn.dataset.index, 10)));
   });
+  requestAnimationFrame(moveSwitcherIndicator);
 }
+
+function moveSwitcherIndicator(){
+  const indicator = document.getElementById("switcherIndicator");
+  const activeBtn = els.switcher.querySelector(".flavor-thumb.is-active");
+  if (!indicator || !activeBtn) return;
+  indicator.style.width = activeBtn.offsetWidth + "px";
+  indicator.style.transform = `translateX(${activeBtn.offsetLeft - 6}px)`;
+}
+window.addEventListener("resize", () => requestAnimationFrame(moveSwitcherIndicator));
 
 function updateAddButton(){
   const p = PRODUCTS[activeIndex];
   const inCart = !!cart[p.id];
   els.addBtn.classList.toggle("is-added", inCart);
   els.addBtn.querySelector("span").textContent = inCart ? "Added to order" : "Add to order";
+  updateQtyUI();
 }
+
+/* ---- quantity (how many cups of the selected mocktail) ---- */
+const MAX_QTY = 99;
+function updateQtyUI(){
+  const q = cart[PRODUCTS[activeIndex].id] || 0;
+  document.querySelectorAll("[data-qty-val]").forEach(el => { el.textContent = q; });
+  document.querySelectorAll("[data-qty-wrap] [data-qty-act='-1']").forEach(b => { b.disabled = q <= 0; });
+  document.querySelectorAll("[data-qty-wrap] [data-qty-act='1']").forEach(b => { b.disabled = q >= MAX_QTY; });
+}
+function changeQty(id, delta){
+  const next = Math.min(MAX_QTY, Math.max(0, (cart[id] || 0) + delta));
+  if (next === 0) delete cart[id]; else cart[id] = next;
+  updateAddButton();
+  updateIngAddButton();
+  syncCartUI();
+  if (overlay.classList.contains("open")) renderModalItems();
+}
+document.querySelectorAll("[data-qty-wrap]").forEach(wrap => {
+  wrap.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-qty-act]");
+    if (!b) return;
+    changeQty(PRODUCTS[activeIndex].id, parseInt(b.dataset.qtyAct, 10));
+  });
+});
 
 function setActive(index){
   activeIndex = ((index % PRODUCTS.length) + PRODUCTS.length) % PRODUCTS.length;
@@ -388,19 +204,19 @@ function setActive(index){
   els.price.innerHTML = `${PESO(p.price)}<small>per cup</small>`;
   updateAddButton();
 
-  if (webglOK){
-    apply3DProduct(p);
-  } else if (els.fallbackImg) {
-    els.fallbackImg.style.transition = "opacity .3s ease";
-    els.fallbackImg.style.opacity = "0";
-    setTimeout(() => {
-      els.fallbackImg.src = p.img;
-      els.fallbackImg.alt = `${p.lines.join(" ")} mocktail`;
-      els.fallbackImg.style.opacity = "1";
+  if (els.heroImg) {
+    els.heroImg.classList.add("swap");
+    clearTimeout(setActive._t);
+    setActive._t = setTimeout(() => {
+      els.heroImg.src = p.heroImg;
+      els.heroImg.alt = `${p.lines.join(" ")} mocktail`;
+      els.heroImg.classList.remove("swap");
     }, 260);
   }
 
   els.switcher.querySelectorAll(".flavor-thumb").forEach((btn, i) => btn.classList.toggle("is-active", i === activeIndex));
+  requestAnimationFrame(moveSwitcherIndicator);
+  updateIngredientsPanel(p);
 }
 
 els.addBtn.addEventListener("click", () => {
@@ -408,6 +224,7 @@ els.addBtn.addEventListener("click", () => {
   if (cart[p.id]) delete cart[p.id];
   else cart[p.id] = 1;
   updateAddButton();
+  updateIngAddButton();
   syncCartUI();
 });
 
@@ -447,11 +264,7 @@ const checkoutForm = document.getElementById("checkoutForm");
 const emptyCartMsg = document.getElementById("emptyCartMsg");
 const successState = document.getElementById("successState");
 
-function openModal(){
-  successState.classList.remove("show");
-  checkoutForm.classList.remove("hide");
-  document.getElementById("formStatus").textContent = "";
-
+function renderModalItems(){
   const items = cartItems();
   if (items.length === 0){
     orderList.style.display = "none";
@@ -466,13 +279,30 @@ function openModal(){
     orderList.innerHTML = items.map(i => `
       <div class="order-row">
         <img src="${i.product.img}" alt="${i.product.lines.join(' ')}">
-        <div class="info"><strong>${i.product.lines.join(' ')}</strong><span>Qty ${i.qty} · ${PESO(i.product.price)} each</span></div>
+        <div class="info"><strong>${i.product.lines.join(' ')}</strong><span>${PESO(i.product.price)} each</span></div>
+        <div class="qty qty-sm" data-row-id="${i.product.id}">
+          <button type="button" class="qty-btn" data-row-act="-1" aria-label="Decrease quantity">−</button>
+          <span class="qty-val">${i.qty}</span>
+          <button type="button" class="qty-btn" data-row-act="1" aria-label="Increase quantity"${i.qty >= MAX_QTY ? " disabled" : ""}>+</button>
+        </div>
         <div class="line-price">${PESO(i.product.price * i.qty)}</div>
       </div>
     `).join("");
     document.getElementById("orderTotalPrice").textContent = PESO(cartTotal());
   }
+}
+orderList.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-row-act]");
+  if (!b) return;
+  const row = b.closest("[data-row-id]");
+  if (row) changeQty(row.dataset.rowId, parseInt(b.dataset.rowAct, 10));
+});
 
+function openModal(){
+  successState.classList.remove("show");
+  checkoutForm.classList.remove("hide");
+  document.getElementById("formStatus").textContent = "";
+  renderModalItems();
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
 }
@@ -482,6 +312,7 @@ function closeModal(){
 }
 
 document.getElementById("navCartBtn").addEventListener("click", openModal);
+document.getElementById("trayCheckoutBtn").addEventListener("click", openModal);
 document.getElementById("orderNowBtn").addEventListener("click", () => {
   const p = PRODUCTS[activeIndex];
   if (!cart[p.id]) { cart[p.id] = 1; updateAddButton(); syncCartUI(); }
@@ -492,6 +323,11 @@ document.getElementById("drawerOrderBtn").addEventListener("click", () => { clos
 document.getElementById("modalClose").addEventListener("click", closeModal);
 overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
 document.getElementById("successCloseBtn").addEventListener("click", closeModal);
+
+function isValidSocialLink(v){
+  const t = v.trim();
+  return /^(https?:\/\/)?([a-z0-9-]+\.)*(instagram\.com|instagr\.am|facebook\.com|fb\.com|fb\.me)\/\S+/i.test(t);
+}
 
 function isValidPHPhone(v){
   const cleaned = v.replace(/[\s-]/g, "");
@@ -504,12 +340,15 @@ checkoutForm.addEventListener("submit", async (e) => {
   const phoneField = document.getElementById("phoneField");
   const nameInput = document.getElementById("custName");
   const phoneInput = document.getElementById("custPhone");
+  const socialField = document.getElementById("socialField");
+  const socialInput = document.getElementById("custSocial");
   const submitBtn = document.getElementById("submitBtn");
   const status = document.getElementById("formStatus");
 
   let valid = true;
   if (!nameInput.value.trim()){ nameField.classList.add("invalid"); valid = false; } else nameField.classList.remove("invalid");
   if (!isValidPHPhone(phoneInput.value)){ phoneField.classList.add("invalid"); valid = false; } else phoneField.classList.remove("invalid");
+  if (!isValidSocialLink(socialInput.value)){ socialField.classList.add("invalid"); valid = false; } else socialField.classList.remove("invalid");
   if (!valid) return;
 
   submitBtn.disabled = true;
@@ -519,6 +358,7 @@ checkoutForm.addEventListener("submit", async (e) => {
   const payload = {
     name: nameInput.value.trim(),
     phone: phoneInput.value.trim(),
+    social: socialInput.value.trim(),
     items: items.map(i => `${i.product.lines.join(' ')} x${i.qty}`).join(", "),
     total: cartTotal(),
     timestamp: new Date().toISOString()
@@ -544,7 +384,7 @@ checkoutForm.addEventListener("submit", async (e) => {
     Object.keys(cart).forEach(k => delete cart[k]);
     updateAddButton();
     syncCartUI();
-    nameInput.value = ""; phoneInput.value = "";
+    nameInput.value = ""; phoneInput.value = ""; socialInput.value = "";
   } catch (err){
     status.textContent = "Something went wrong — please try again.";
     console.error(err);
@@ -573,6 +413,12 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
+/* nav background solidifies once the hero scrolls away */
+const navEl = document.getElementById("nav");
+function syncNavBg(){ navEl.classList.toggle("scrolled", window.scrollY > 40); }
+window.addEventListener("scroll", syncNavBg, { passive: true });
+syncNavBg();
+
 /* ============================================================
    AUDIO — play / pause
    ============================================================ */
@@ -599,17 +445,288 @@ window.addEventListener("load", tryPlay);
   }, { once: true });
 });
 
+
+/* ============================================================
+   SPLASH — ocean waves rolling up the shore (canvas)
+   ============================================================ */
+let splashWaveRAF = null;
+function initSplashWaves(){
+  const cv = document.getElementById("splashWaves");
+  if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext("2d");
+  if (!ctx) return;
+  let cw = 0, ch = 0, dpr = 1, horizon = 0, wet = [];
+  const STEP = 8, CYCLE = 4200;
+  const sparks = Array.from({ length: 46 }, () => ({ x: Math.random(), y: Math.random(), p: Math.random() * 6.28, s: .6 + Math.random() * 1.6 }));
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = cv.clientWidth; ch = cv.clientHeight;
+    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const sc = Math.max(cw / 1600, ch / 1000);
+    horizon = (ch - 1000 * sc) / 2 + 340 * sc;
+    wet = new Array(Math.ceil(cw / STEP) + 2).fill(0);
+  }
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const easeIO  = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+  function frontAt(x, t, level){
+    return ch * (0.60 + 0.21 * level)
+      + Math.sin(x * 0.008 + t * 1.3) * ch * 0.010
+      + Math.sin(x * 0.021 - t * 0.9) * ch * 0.005
+      + Math.sin(x * 0.0035 + 1.0) * ch * 0.022 * level;
+  }
+
+  let t0 = null;
+  function draw(now){
+    if (t0 === null) t0 = now;
+    now = now - t0;
+    const t = now / 1000;
+    const p = (now % CYCLE) / CYCLE;
+    const surge = easeOut(Math.min(p / 0.42, 1));
+    const back = p > 0.42 ? easeIO((p - 0.42) / 0.58) : 0;
+    const level = surge * (1 - back);
+    ctx.clearRect(0, 0, cw, ch);
+
+    const n = wet.length, pts = [], base = ch * 0.60;
+    for (let i = 0; i < n; i++){
+      const x = i * STEP;
+      const f = frontAt(x, t, level);
+      pts.push(f);
+      wet[i] = Math.max(f, wet[i] - 0.35);
+      if (wet[i] < base) wet[i] = base;
+    }
+
+    // wet sand left behind as the water retreats
+    ctx.beginPath();
+    ctx.moveTo(0, pts[0]);
+    for (let i = 0; i < n; i++) ctx.lineTo(i * STEP, pts[i]);
+    for (let i = n - 1; i >= 0; i--) ctx.lineTo(i * STEP, wet[i] + 6);
+    ctx.closePath();
+    const wg = ctx.createLinearGradient(0, base, 0, ch * 0.84);
+    wg.addColorStop(0, "rgba(120,92,55,.34)"); wg.addColorStop(1, "rgba(150,118,74,.10)");
+    ctx.fillStyle = wg; ctx.fill();
+
+    // sea body
+    ctx.beginPath();
+    ctx.moveTo(0, horizon);
+    ctx.lineTo(cw, horizon);
+    for (let i = n - 1; i >= 0; i--) ctx.lineTo(i * STEP, pts[i]);
+    ctx.closePath();
+    const g = ctx.createLinearGradient(0, horizon, 0, ch * 0.84);
+    g.addColorStop(0, "rgba(46,160,186,.96)");
+    g.addColorStop(0.55, "rgba(52,184,196,.92)");
+    g.addColorStop(1, "rgba(120,222,214,.72)");
+    ctx.fillStyle = g; ctx.fill();
+
+    // soft rolling swell lines
+    ctx.save(); ctx.clip();
+    for (let k = 0; k < 5; k++){
+      const yb = horizon + (base - horizon) * (0.18 + k * 0.17) + Math.sin(t * .8 + k) * 5;
+      ctx.beginPath();
+      for (let x = 0; x <= cw; x += STEP){
+        const y = yb + Math.sin(x * 0.012 + t * 1.2 + k * 1.7) * (3 + k * 1.2);
+        x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.strokeStyle = `rgba(255,255,255,${0.10 + k * 0.035})`;
+      ctx.lineWidth = 1.5 + k * .5; ctx.stroke();
+    }
+    // sparkles
+    sparks.forEach(sp => {
+      const a = Math.max(0, Math.sin(t * 2.2 * sp.s + sp.p));
+      if (a < .05) return;
+      const sx = sp.x * cw, sy = horizon + sp.y * (base - horizon);
+      ctx.fillStyle = `rgba(255,255,255,${a * .8})`;
+      ctx.beginPath(); ctx.arc(sx, sy, 1.2 + a * 1.4, 0, 6.283); ctx.fill();
+    });
+    ctx.restore();
+
+    // shallow glow under the foam
+    ctx.beginPath();
+    ctx.moveTo(0, pts[0] - 34);
+    for (let i = 0; i < n; i++) ctx.lineTo(i * STEP, pts[i] - 34);
+    for (let i = n - 1; i >= 0; i--) ctx.lineTo(i * STEP, pts[i]);
+    ctx.closePath();
+    const sg = ctx.createLinearGradient(0, 0, 0, 1);
+    ctx.fillStyle = "rgba(190,246,236,.30)"; ctx.fill();
+
+    // foam band + lace
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    [[16, .22], [9, .5], [4, .95]].forEach(([w, a]) => {
+      ctx.beginPath();
+      for (let i = 0; i < n; i++){
+        const y = pts[i] + Math.sin(i * 0.9 + t * 3) * 1.6;
+        i ? ctx.lineTo(i * STEP, y) : ctx.moveTo(i * STEP, y);
+      }
+      ctx.strokeStyle = `rgba(255,255,255,${a})`; ctx.lineWidth = w; ctx.stroke();
+    });
+    ctx.fillStyle = "rgba(255,255,255,.7)";
+    for (let i = 0; i < n; i += 2){
+      const ph = Math.sin(i * 1.7 + t * 2.4);
+      if (ph > .25){
+        ctx.beginPath();
+        ctx.arc(i * STEP + ph * 6, pts[i] + 7 + ph * 8 * (0.4 + level), 1.4 + ph * 1.8, 0, 6.283);
+        ctx.fill();
+      }
+    }
+    // thin trailing foam line as it recedes
+    if (back > 0.05){
+      ctx.beginPath();
+      for (let i = 0; i < n; i++){
+        const y = pts[i] - 18 - back * 22 + Math.sin(i * .5 + t * 2) * 2;
+        i ? ctx.lineTo(i * STEP, y) : ctx.moveTo(i * STEP, y);
+      }
+      ctx.strokeStyle = `rgba(255,255,255,${.35 * (1 - back)})`; ctx.lineWidth = 2.5; ctx.stroke();
+    }
+    splashWaveRAF = requestAnimationFrame(draw);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  splashWaveRAF = requestAnimationFrame(draw);
+}
+function stopSplashWaves(){
+  if (splashWaveRAF) cancelAnimationFrame(splashWaveRAF);
+  splashWaveRAF = null;
+}
+
+
+/* ============================================================
+   HOME BACKGROUND — endless rolling shore waves (canvas)
+   ============================================================ */
+function initHeroWaves(){
+  const cv = document.getElementById("heroWaves");
+  if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext("2d");
+  if (!ctx) return;
+  const STEP = 8, CYCLE = 7000;
+  let cw = 0, ch = 0, dpr = 1, wet = [], raf = null, visible = true, t0 = null;
+  const sparks = Array.from({ length: 34 }, () => ({ x: Math.random(), y: Math.random(), p: Math.random() * 6.28, s: .6 + Math.random() * 1.4 }));
+  const easeIO = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = cv.clientWidth; ch = cv.clientHeight;
+    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    wet = new Array(Math.ceil(cw / STEP) + 2).fill(ch);
+  }
+  // front y: 0 = fully receded (low), 1 = fully surged (high up the sand)
+  function frontAt(x, t, level){
+    return ch * (0.88 - 0.26 * level)
+      + Math.sin(x * 0.008 + t * 1.3) * ch * 0.012
+      + Math.sin(x * 0.021 - t * 0.9) * ch * 0.006
+      + Math.sin(x * 0.0035 + 1.0) * ch * 0.026 * level;
+  }
+  function draw(now){
+    if (!visible){ raf = null; return; }
+    if (t0 === null) t0 = now;
+    const el = now - t0, t = el / 1000;
+    const p = (el % CYCLE) / CYCLE;
+    // surge (ease in-out) up the beach, then slide back down — loops forever
+    const level = p < .45 ? easeIO(p / .45) : 1 - easeIO((p - .45) / .55);
+    ctx.clearRect(0, 0, cw, ch);
+    const n = wet.length, pts = [], low = ch * 0.90;
+    for (let i = 0; i < n; i++){
+      const f = frontAt(i * STEP, t, level);
+      pts.push(f);
+      wet[i] = Math.min(wet[i] + 0.25, low);
+      if (f < wet[i]) wet[i] = f;
+    }
+    // wet sand left behind
+    ctx.beginPath();
+    ctx.moveTo(0, wet[0]);
+    for (let i = 0; i < n; i++) ctx.lineTo(i * STEP, wet[i]);
+    for (let i = n - 1; i >= 0; i--) ctx.lineTo(i * STEP, pts[i]);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(70,44,18,.22)"; ctx.fill();
+
+    // water body
+    ctx.beginPath();
+    ctx.moveTo(0, ch); ctx.lineTo(cw, ch);
+    for (let i = n - 1; i >= 0; i--) ctx.lineTo(i * STEP, pts[i]);
+    ctx.closePath();
+    const g = ctx.createLinearGradient(0, ch * 0.60, 0, ch);
+    g.addColorStop(0, "rgba(126,224,214,.94)");
+    g.addColorStop(0.45, "rgba(52,184,196,.96)");
+    g.addColorStop(1, "rgba(38,150,184,.98)");
+    ctx.fillStyle = g; ctx.fill();
+
+    ctx.save(); ctx.clip();
+    for (let k = 0; k < 4; k++){
+      const yb = ch * (0.80 + k * 0.06) + Math.sin(t * .9 + k) * 5;
+      ctx.beginPath();
+      for (let x = 0; x <= cw; x += STEP){
+        const y = yb + Math.sin(x * 0.012 + t * 1.3 + k * 1.9) * (3 + k);
+        x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.strokeStyle = `rgba(255,255,255,${0.14 + k * 0.04})`; ctx.lineWidth = 1.5 + k * .5; ctx.stroke();
+    }
+    sparks.forEach(sp => {
+      const a = Math.max(0, Math.sin(t * 2 * sp.s + sp.p));
+      if (a < .05) return;
+      ctx.fillStyle = `rgba(255,255,255,${a * .8})`;
+      ctx.beginPath(); ctx.arc(sp.x * cw, ch * (0.7 + sp.y * 0.3), 1.2 + a * 1.4, 0, 6.283); ctx.fill();
+    });
+    ctx.restore();
+
+    // foam at the leading edge
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    [[18, .22], [10, .5], [4.5, .95]].forEach(([w, a]) => {
+      ctx.beginPath();
+      for (let i = 0; i < n; i++){
+        const y = pts[i] + Math.sin(i * 0.9 + t * 3) * 1.6;
+        i ? ctx.lineTo(i * STEP, y) : ctx.moveTo(i * STEP, y);
+      }
+      ctx.strokeStyle = `rgba(255,255,255,${a})`; ctx.lineWidth = w; ctx.stroke();
+    });
+    ctx.fillStyle = "rgba(255,255,255,.75)";
+    for (let i = 0; i < n; i += 2){
+      const ph = Math.sin(i * 1.7 + t * 2.4);
+      if (ph > .25){
+        ctx.beginPath();
+        ctx.arc(i * STEP + ph * 6, pts[i] - 7 - ph * 7 * (0.4 + level), 1.4 + ph * 1.8, 0, 6.283);
+        ctx.fill();
+      }
+    }
+    raf = requestAnimationFrame(draw);
+  }
+  function start(){ if (!raf && visible) raf = requestAnimationFrame(draw); }
+  resize();
+  window.addEventListener("resize", resize);
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) start(); }, { threshold: 0 }).observe(cv);
+  }
+  start();
+}
+
+/* ============================================================
+   SPLASH INTRO — auto-plays music the moment it's allowed, and
+   hides itself after ~4s (or on skip / tap).
+   ============================================================ */
+function hideSplash(){
+  const splash = document.getElementById("splashScreen");
+  if (!splash || splash.classList.contains("fade-out")) return;
+  splash.classList.add("fade-out");
+  soundBtn.style.pointerEvents = "auto";
+  tryPlay();
+  setTimeout(() => { splash.style.display = "none"; stopSplashWaves(); }, 850);
+}
+document.getElementById("splashSkip").addEventListener("click", hideSplash);
+document.getElementById("splashScreen").addEventListener("click", (e) => {
+  if (e.target.id === "splashSkip") return;
+  tryPlay();
+});
+setTimeout(hideSplash, 4200);
+try { initHeroWaves(); } catch (e) { /* background still shows without the waves */ }
+try { initSplashWaves(); } catch (e) { /* intro still works without the waves */ }
+
 /* ============================================================
    INIT
    ============================================================ */
-webglOK = initThree();
-if (webglOK) {
-  initInteraction();
-} else if (els.fallbackImg) {
-  const canvasEl = document.getElementById("heroCanvas");
-  if (canvasEl) canvasEl.style.display = "none";
-  els.fallbackImg.classList.add("show");
-}
+PRODUCTS.forEach(p => { const im = new Image(); im.src = p.heroImg; });
 renderSwitcher();
+renderIngTabs();
 setActive(0);
 syncCartUI();
+tryPlay();
